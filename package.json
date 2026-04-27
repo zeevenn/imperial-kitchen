@@ -6,16 +6,16 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev:mobile": "yarn workspace mobile dev",
-    "dev:server": "yarn workspace server dev",
-    "build:server": "yarn workspace server build",
-    "studio": "yarn workspace server studio",
-    "seed": "yarn workspace server seed",
-    "prod:server": "yarn workspace server prod",
-    "docker:dev": "yarn docker:dev:up && yarn docker:dev:watch",
+    "dev:mobile": "pnpm --filter mobile dev",
+    "dev:server": "pnpm --filter server dev",
+    "build:server": "pnpm --filter server build",
+    "studio": "pnpm --filter server studio",
+    "seed": "pnpm --filter server seed",
+    "prod:server": "pnpm --filter server prod",
+    "docker:dev": "pnpm docker:dev:up && pnpm docker:dev:watch",
     "docker:dev:up": "docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build",
     "docker:dev:watch": "docker compose -f docker-compose.yml -f docker-compose.dev.yml watch",
-    "pre build:android": "yarn workspace mobile pre build:android",
+    "pre build:android": "pnpm --filter mobile pre build:android",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -24,12 +24,9 @@
     "food",
     "kitchen"
   ],
-  "author": "dribble-njr <wzw15292257101@163.com>",
+  "packageManager": "pnpm@10.27.0",
+  "author": "zeevenn <wzw15292257101@163.com>",
   "license": "MIT",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
     "@commitlint/config-conventional": "^19.2.2",
@@ -46,5 +43,17 @@
   "dependencies": {
     "dotenv": "^16.4.5"
   },
-  "repository": "https://github.com/dribble-njr/imperial-kitchen.git"
+  "repository": "https://github.com/dribble-njr/imperial-kitchen.git",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@nestjs/core",
+      "@prisma/client",
+      "@prisma/engines",
+      "bcrypt",
+      "core-js",
+      "esbuild",
+      "prisma",
+      "protobufjs"
+    ]
+  }
 }
