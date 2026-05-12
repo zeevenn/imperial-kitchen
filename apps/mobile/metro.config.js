@@ -1,11 +1,11 @@
-// Learn more https://docs.expo.io/guides/customizing-metro
 const { getDefaultConfig } = require('expo/metro-config');
 const { withNativeWind } = require('nativewind/metro');
+const { wrapWithReanimatedMetroConfig } = require('react-native-reanimated/metro-config');
 
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
 
-// 添加 SVG 支持
+// SVG support
 const { transformer, resolver } = config;
 config.transformer = {
   ...transformer,
@@ -17,5 +17,4 @@ config.resolver = {
   sourceExts: [...resolver.sourceExts, 'svg']
 };
 
-// 导出带有 NativeWind 支持的配置
-module.exports = withNativeWind(config, { input: './global.css' });
+module.exports = withNativeWind(wrapWithReanimatedMetroConfig(config), { input: './global.css' });

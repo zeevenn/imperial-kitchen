@@ -6,7 +6,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev:mobile": "pnpm --filter mobile dev",
+    "mobile": "pnpm --filter mobile",
     "dev:server": "pnpm --filter server dev",
     "build:server": "pnpm --filter server build",
     "studio": "pnpm --filter server studio",
@@ -53,7 +53,8 @@
       "core-js",
       "esbuild",
       "prisma",
-      "protobufjs"
+      "protobufjs",
+      "@shopify/react-native-skia"
     ]
   }
 }
