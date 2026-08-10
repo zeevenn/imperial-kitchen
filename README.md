@@ -1,3 +1,5 @@
+
+
 # 御膳房
 
 [![runs with Expo Go](https://img.shields.io/badge/Runs%20with%20Expo%20Go-4630EB.svg?style=flat-square&logo=EXPO&labelColor=white&logoColor=000)](https://expo.dev/client) [![NestJS](https://img.shields.io/badge/NestJS-E0234E.svg?style=flat-square&logo=NestJS&labelColor=white&logoColor=E0234E)](https://nestjs.com/) [![Prisma](https://img.shields.io/badge/Prisma-2D3748.svg?style=flat-square&logo=Prisma&labelColor=white&logoColor=2D3748)](https://www.prisma.io/) [![MySQL](https://img.shields.io/badge/MySQL-4479A1.svg?style=flat-square&logo=MySQL&labelColor=white&logoColor=4479A1)](https://www.mysql.com/) [![Redis](https://img.shields.io/badge/Redis-DC382D.svg?style=flat-square&logo=Redis&labelColor=white&logoColor=DC382D)](https://redis.io/)
@@ -28,7 +30,7 @@
    cd imperial-kitchen
    yarn install
    ```
-4. 安装并配置：[`mysql`](https://www.mysql.com/), [`nodemailer`](https://nodemailer.com/) and [`redis`](https://redis.io/try-free/)；
+4. 安装并配置 [`mysql`](https://www.mysql.com/) 和 [`redis`](https://redis.io/try-free/)；配置邮箱服务（如 [`nodemailer`](https://nodemailer.com/)）；
    > [!NOTE]
    > 若你使用 [`docker`](https://www.docker.com/) 启动服务端，可以跳过配置 `mysql` 和 `redis`。
 5. 配置服务端环境变量：将 **server/.env.example** 改名为 **server/.env**；
